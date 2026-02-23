@@ -3,7 +3,7 @@ import { rateLimit } from "express-rate-limit";
 // Global limiter - strict for all routes
 export const globalLimiter = rateLimit({
     windowMs: 10 * 60 * 1000, // 10 minutes
-    max: 15, // 30 requests per window
+    max: 15, // 15 requests per window
     message: "Too many requests, please try again later",
     standardHeaders: true, // Return rate limit info in RateLimit-* headers
     legacyHeaders: false, // Disable X-RateLimit-* headers
@@ -11,8 +11,8 @@ export const globalLimiter = rateLimit({
 
 // Creategate limiter - stricter for create operations
 export const createLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000, // 15 minutes
-    max: 5, // 5 creates per 15 minutes
+    windowMs: 10 * 60 * 1000, // 10 minutes
+    max: 5, // 5 creates per 10 minutes
     message: "Too many notes created, please wait before creating more",
     skipSuccessfulRequests: false,
 });

@@ -9,9 +9,12 @@ export function formatDate(date) {
 }
 
 // API client with rate limit handling
+const BASE_URL =
+    import.meta.env.MODE === "development"
+        ? "http://localhost:5001/api"
+        : "/api"; // Adjust the base URL for development and production
 export const apiClient = axios.create({
-    baseURL: "http://localhost:3001/api",
-    timeout: 10000,
+    baseURL: BASE_URL,
 });
 
 // Interceptor for handling rate limit errors
